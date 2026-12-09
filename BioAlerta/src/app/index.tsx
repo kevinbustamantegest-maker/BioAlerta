@@ -1,98 +1,93 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+import Tarjeta from '../components/Tarjeta';
+
+export default function Inicio() {
+  const [mensaje, setMensaje] = useState(
+    'Bienvenido a BioAlerta'
   );
-}
 
-export default function HomeScreen() {
+  useEffect(() => {
+    console.log('Pantalla de Inicio abierta');
+  }, []);
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.contenedor}>
+      <Text style={styles.titulo}>BioAlerta</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Text style={styles.subtitulo}>
+        Tu bienestar importa
+      </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Tarjeta
+        titulo="Organiza tu salud"
+        descripcion="Encuentra tus secciones principales en un solo lugar."
+      />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <Tarjeta
+        titulo="Citas médicas"
+        descripcion="Próximamente podrás organizar tus citas."
+      />
+
+      <Tarjeta
+        titulo="Medicamentos"
+        descripcion="Próximamente podrás organizar tus registros."
+      />
+
+      <Text style={styles.mensaje}>{mensaje}</Text>
+
+      <Pressable
+        style={styles.boton}
+        onPress={() =>
+          setMensaje('¡Gracias por utilizar BioAlerta!')
+        }
+      >
+        <Text style={styles.textoBoton}>
+          Comenzar
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  contenedor: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: '#E5F5F1',
+    padding: 20,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
+  titulo: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#159C8C',
     textAlign: 'center',
+    marginTop: 20,
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitulo: {
+    textAlign: 'center',
+    color: '#555555',
+    marginBottom: 25,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  mensaje: {
+    textAlign: 'center',
+    marginVertical: 10,
+    color: '#555555',
+  },
+  boton: {
+    backgroundColor: '#159C8C',
+    padding: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  textoBoton: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
   },
 });
