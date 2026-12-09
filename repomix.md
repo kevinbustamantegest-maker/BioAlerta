@@ -868,4 +868,4 @@ Desarrollar una aplicación móvil que permita organizar información relacionad
 
 ### Estado del proyecto
 Desarrollo inicial previo a la versión 1.0.0.
-````
+

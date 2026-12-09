@@ -1,5 +1,7 @@
 
+
 import { useState, useEffect } from 'react';
+
 import {
   View,
   Text,
@@ -33,12 +35,12 @@ export default function Inicio() {
 
       <Tarjeta
         titulo="Citas médicas"
-        descripcion="Próximamente podrás organizar tus citas."
+        descripcion="Organiza tus próximas citas médicas."
       />
 
       <Tarjeta
         titulo="Medicamentos"
-        descripcion="Próximamente podrás organizar tus registros."
+        descripcion="Mantén organizada la información de tus medicamentos."
       />
 
       <Text style={styles.mensaje}>{mensaje}</Text>
