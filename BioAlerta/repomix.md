@@ -80,6 +80,7 @@ AGENTS.md
 app.json
 LICENSE
 package.json
+README.md
 tsconfig.json
 ````
 
@@ -331,12 +332,53 @@ export default function Layout() {
 
 ## File: src/app/citas.tsx
 ````typescript
+import { View, Text, StyleSheet } from 'react-native';
 
+import Tarjeta from '../components/Tarjeta';
+
+export default function Citas() {
+  return (
+    <View style={styles.contenedor}>
+      <Text style={styles.titulo}>
+        Mis citas
+      </Text>
+
+      <Tarjeta
+        titulo="Organización de citas"
+        descripcion="En esta sección podrás organizar tus próximas citas médicas."
+      />
+
+      <Text style={styles.texto}>
+        Próximamente disponible.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    backgroundColor: '#E5F5F1',
+    padding: 20,
+  },
+  titulo: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#159C8C',
+    marginBottom: 20,
+  },
+  texto: {
+    color: '#777777',
+    textAlign: 'center',
+    marginTop: 15,
+  },
+});
 ````
 
 ## File: src/app/index.tsx
 ````typescript
 import { useState, useEffect } from 'react';
+
 import {
   View,
   Text,
@@ -370,12 +412,12 @@ export default function Inicio() {
 
       <Tarjeta
         titulo="Citas médicas"
-        descripcion="Próximamente podrás organizar tus citas."
+        descripcion="Organiza tus próximas citas médicas."
       />
 
       <Tarjeta
         titulo="Medicamentos"
-        descripcion="Próximamente podrás organizar tus registros."
+        descripcion="Mantén organizada la información de tus medicamentos."
       />
 
       <Text style={styles.mensaje}>{mensaje}</Text>
@@ -432,12 +474,86 @@ const styles = StyleSheet.create({
 
 ## File: src/app/medicamentos.tsx
 ````typescript
+import { View, Text, StyleSheet } from 'react-native';
 
+import Tarjeta from '../components/Tarjeta';
+
+export default function Medicamentos() {
+  return (
+    <View style={styles.contenedor}>
+      <Text style={styles.titulo}>
+        Mis medicamentos
+      </Text>
+
+      <Tarjeta
+        titulo="Registro de medicamentos"
+        descripcion="En esta sección podrás organizar la información de tus medicamentos."
+      />
+
+      <Text style={styles.texto}>
+        Próximamente disponible.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    backgroundColor: '#E5F5F1',
+    padding: 20,
+  },
+  titulo: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#159C8C',
+    marginBottom: 20,
+  },
+  texto: {
+    color: '#777777',
+    textAlign: 'center',
+    marginTop: 15,
+  },
+});
 ````
 
 ## File: src/components/Tarjeta.tsx
 ````typescript
+import { View, Text, StyleSheet } from 'react-native';
 
+type Props = {
+  titulo: string;
+  descripcion: string;
+};
+
+export default function Tarjeta({ titulo, descripcion }: Props) {
+  return (
+    <View style={styles.tarjeta}>
+      <Text style={styles.titulo}>{titulo}</Text>
+      <Text style={styles.descripcion}>{descripcion}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  tarjeta: {
+    backgroundColor: '#FFFFFF',
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 15,
+    elevation: 3,
+  },
+  titulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#159C8C',
+    marginBottom: 8,
+  },
+  descripcion: {
+    fontSize: 14,
+    color: '#555555',
+  },
+});
 ````
 
 ## File: src/constants/theme.ts
@@ -730,6 +846,66 @@ SOFTWARE.
   },
   "private": true
 }
+````
+
+## File: README.md
+````markdown
+# Welcome to your Expo app 👋
+
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+
+## Get started
+
+1. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+2. Start the app
+
+   ```bash
+   npx expo start
+   ```
+
+In the output, you'll find options to open the app in a
+
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+
+You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Get a fresh project
+
+When you're ready, run:
+
+```bash
+npm run reset-project
+```
+
+This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+
+### Other setup steps
+
+- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
+- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
+- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+
+## Learn more
+
+To learn more about developing your project with Expo, look at the following resources:
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+
+## Join the community
+
+Join our community of developers creating universal apps.
+
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 ````
 
 ## File: tsconfig.json
